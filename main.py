@@ -1,10 +1,12 @@
 import pandas as pd
 
-ler = pd.read_excel(io="planilha_teste.xlsx",sheet_name='Clientes',
+sheet_name = "Clientes"
+
+ler = pd.read_excel(io="planilha_teste.xlsx",sheet_name=sheet_name,
                     dtype={"ID Cliente": int,"Nome Completo": str,"E-mail": str,
                            "Telefone": str,"Data de Cadastro": object,"Cidade": str,"Situação": str},
                     engine='openpyxl')
-    
+
 def limpeza(df):
     limpo = df.drop_duplicates()
     limpo["Nome Completo"] = limpo["Nome Completo"].str.strip()
@@ -15,6 +17,11 @@ def limpeza(df):
 
 limpo = limpeza(ler)
 
-print(list(limpo.columns))
-print(limpo["nome_completo"], limpo["data_de_cadastro"])
 print(limpo.head(7))
+
+from conection import engine
+
+def Injetar(df):
+    df.to_sql(name=(sheet_name).lower(),con=engine,if_exists='replace',index=False)
+
+Injetar(limpo)

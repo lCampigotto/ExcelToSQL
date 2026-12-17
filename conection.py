@@ -20,8 +20,3 @@ url = sqla.URL.create(
 )
 
 engine = sqla.create_engine(url)
-
-with engine.connect() as connection:
-    result = connection.execute(sqla.text("SELECT 1"))
-    for row in result:
-        print(row[0])
