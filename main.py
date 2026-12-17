@@ -4,7 +4,7 @@ ler = pd.read_excel(io="planilha_teste.xlsx",sheet_name='Clientes',
                     dtype={"ID Cliente": int,"Nome Completo": str,"E-mail": str,
                            "Telefone": str,"Data de Cadastro": object,"Cidade": str,"Situação": str},
                     engine='openpyxl')
-
+    
 def limpeza(df):
     limpo = df.drop_duplicates()
     limpo["Nome Completo"] = limpo["Nome Completo"].str.strip()
