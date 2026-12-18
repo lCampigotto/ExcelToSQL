@@ -31,7 +31,7 @@ def processarTabs(tabs):
         print(limpa.dtypes)
     return limpas
 
-leitura = lerPlanilha("planilha_teste.xlsx")
+leitura = lerPlanilha("planilha_teste2.xlsx")
 processo = processarTabs(leitura)
 
 from conection import engine
